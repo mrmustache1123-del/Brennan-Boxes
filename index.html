@@ -44,7 +44,7 @@ $("boardName").onchange=e=>{map().name=e.target.value||"Untitled mind map";save(
 function newMap(){maps.push(defaultMap());current=maps.length-1;maps[current].name="New mind map";undoStack=[];save();loadMap()}
 $("newMap").onclick=$("newMapSide").onclick=newMap;$("mapSelect").onchange=e=>{current=+e.target.value;undoStack=[];loadMap()};
 $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(map(),null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(map().name||"mind-map").replace(/[^a-z0-9-_]+/gi,"-")+".json";a.click();URL.revokeObjectURL(a.href)};
-$("editMenu").onclick=()=>selected?$("nodeTitle").focus():alert("Select a box to edit.");$("viewMenu").onclick=fit;$("insertMenu").onclick=()=>addNode(-88,-31);$("helpMenu").onclick=$("helpTool").onclick=()=>$("helpModal").style.display="flex";$("closeHelp").onclick=()=>$("helpModal").style.display="none";
+$("editMenu").onclick=()=>selected?$("nodeTitle").focus():alert("Select a box to edit.");$("viewMenu").onclick=fit;$("insertMenu").onclick=()=>toolSet("text");$("helpMenu").onclick=$("helpTool").onclick=()=>$("helpModal").style.display="flex";$("closeHelp").onclick=()=>$("helpModal").style.display="none";
 document.addEventListener("keydown",e=>{if((e.key==="Delete"||e.key==="Backspace")&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName))$("deleteNode").click();if(e.key==="Escape"){toolSet("select");connecting=null}});
 try{maps=JSON.parse(localStorage.getItem("brennan-boxes-maps")||"[]")}catch(e){maps=[]}if(!maps.length)maps=[defaultMap()];loadMap();const r=$("canvasWrap").getBoundingClientRect();tx=r.width/2;ty=r.height/2;applyView();$("helpModal").style.display="flex";
 })();
